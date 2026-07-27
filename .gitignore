@@ -1,0 +1,6 @@
+.DS_Store
+
+# Internal working docs — kept local, not published to the public repo.
+# The site itself is index.html + assets/; these are the source material.
+CLAUDE.md
+content/

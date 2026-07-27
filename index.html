@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Onvaya — property management for small stays</title>
+<meta name="description" content="Shared books your co-owners can trust. Record income and expenses, approve every entry, and keep staff and salaries in one place.">
+<link rel="canonical" href="https://onvaya.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onvaya">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://onvaya.com/">
+<meta property="og:title" content="Onvaya — property management for small stays">
+<meta property="og:description" content="Shared books your co-owners can trust. Record income and expenses, approve every entry, and keep staff and salaries in one place.">
+<meta property="og:image" content="https://onvaya.com/assets/og-image-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Onvaya mark — two marigold nodes trailing threads — above the wordmark onvaya and the line: one thread, host to guest.">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Onvaya — property management for small stays">
+<meta name="twitter:description" content="Shared books your co-owners can trust. Record income and expenses, approve every entry, and keep staff and salaries in one place.">
+<meta name="twitter:image" content="https://onvaya.com/assets/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="The Onvaya mark — two marigold nodes trailing threads — above the wordmark onvaya and the line: one thread, host to guest.">
+
+<meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A3F39" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="assets/onvaya-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<!-- Wordmark only: subset to the six glyphs of "onvaya" (~3 KB). -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&text=onvaya&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   Onvaya — tokens
+   Palette is taken from the brand assets, not invented:
+   thread + node colours are the literal fills in onvaya-mark.svg,
+   paper is the reverse mark's thread, ink is the OG / app-icon field.
+
+   Contrast (WCAG 2.1, computed):
+     ink      on paper  11.28  AAA
+     thread   on paper   7.43  AAA
+     muted    on paper   5.73  AA
+     paper    on ink    11.28  AAA
+     marigold on ink      5.63  AA
+     marigold on paper    2.00  -- never used for text on paper.
+                                   Marigold appears only as a shape
+                                   (node, pill, button fill) or as
+                                   text on ink.
+   ============================================================ */
+:root{
+  --paper:#FBFAF6;
+  --ink:#0A3F39;
+  --thread:#0C5D53;
+  --marigold:#F0A424;
+  --muted:#516863;
+  --hairline:#E8E3D8;
+
+  /* derived, not new tokens */
+  --paper-75:rgba(251,250,246,.75);
+  --thread-12:rgba(12,93,83,.12);
+
+  --font-display:'Newsreader',Georgia,'Times New Roman',serif;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --font-mark:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+  --wrap:64rem;
+  --gutter:clamp(1.25rem,5vw,2rem);
+  --section:clamp(3.75rem,11vw,7rem);
+  --measure:34rem;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:1rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.015em}
+p{margin:0}
+a{color:var(--thread)}
+
+/* --- focus: colour flips per surface so it always clears 3:1 --- */
+:focus-visible{
+  outline:2px solid var(--thread);
+  outline-offset:3px;
+  border-radius:3px;
+}
+.on-ink :focus-visible{outline-color:var(--marigold)}
+
+.skip{
+  position:absolute;left:var(--gutter);top:-4rem;z-index:100;
+  background:var(--ink);color:var(--paper);
+  padding:.75rem 1.1rem;border-radius:0 0 10px 10px;
+  font-size:.9375rem;text-decoration:none;
+  transition:top .15s ease;
+}
+.skip:focus{top:0}
+
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.measure{max-width:var(--measure)}
+
+.eyebrow{
+  font-size:.75rem;font-weight:500;line-height:1.4;
+  text-transform:uppercase;letter-spacing:.14em;
+  color:var(--thread);margin-bottom:1.25rem;
+}
+.lede{font-size:1.0625rem;color:var(--muted)}
+.fine{font-size:.875rem;line-height:1.55;color:var(--muted)}
+
+/* ============================================================
+   Signature element — the thread rule
+   The mark unrolled flat: a tail, a node, a breath of gap,
+   a second node, a tail. Built from the mark's own vocabulary
+   (thread teal, marigold nodes, round caps, 12:5 node-to-stroke)
+   but it is NOT the mark -- onvaya-mark.svg and its reverse are
+   only ever used as supplied, unmodified.
+
+   The last one, under the signup form, closes on success.
+   ============================================================ */
+.thread{
+  display:flex;align-items:center;justify-content:center;
+  width:min(20rem,72%);margin-inline:auto;
+}
+.thread__tail{flex:1 1 auto;height:5px;border-radius:3px;background:var(--thread)}
+.thread__node{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--marigold)}
+.thread__gap{flex:0 0 auto;width:28px;height:5px}
+.thread__gap i{
+  display:block;height:100%;border-radius:3px;background:var(--thread);
+  transform:scaleX(0);transform-origin:center;
+  transition:transform .35s cubic-bezier(.22,.61,.36,1);
+}
+.thread.is-tied .thread__gap i{transform:scaleX(1)}
+.thread--reverse .thread__tail,
+.thread--reverse .thread__gap i{background:var(--paper)}
+
+.rule{padding-block:var(--section);padding-inline:var(--gutter)}
+.rule--tight{padding-block:clamp(2.5rem,7vw,3.5rem)}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,246,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hairline);
+}
+.site-header .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  min-height:3.5rem;
+}
+.brand{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:inherit}
+.brand img{width:28px;height:28px}
+.brand span{
+  font-family:var(--font-mark);font-weight:600;font-size:1.25rem;
+  line-height:1;letter-spacing:-.02em;color:var(--ink);
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-body);font-weight:500;line-height:1;
+  border:0;border-radius:999px;text-decoration:none;cursor:pointer;
+  transition:background-color .15s ease;
+}
+.btn--nav{background:var(--thread);color:var(--paper);font-size:.875rem;padding:.6rem 1rem}
+.btn--nav:hover{background:#0A4E46}
+.btn--primary{background:var(--marigold);color:var(--ink);font-size:1rem;padding:1rem 1.75rem}
+.btn--primary:hover{background:#F5B342}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{padding-block:clamp(3.25rem,12vw,6.5rem) 0}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.75rem,10.5vw,5rem);
+  line-height:1.02;letter-spacing:-.025em;
+  max-width:11ch;
+}
+.hero .lede{margin-top:1.5rem;font-size:clamp(1.0625rem,2.6vw,1.25rem);max-width:32ch}
+.hero .cta{margin-top:2.25rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+
+/* ============================================================
+   Sections on paper
+   ============================================================ */
+.section{padding-block:0}
+/* Sections that butt straight against the inverted band carry their own air,
+   since the thread rule that normally spaces them lives inside the band. */
+.section--pad-bottom{padding-bottom:var(--section)}
+.section--pad-top{padding-top:var(--section)}
+
+/* One heading definition for every h2 on the page, so no section can drift
+   off the display face again. */
+.section h2,.story h2,.signup h2{
+  font-family:var(--font-display);
+  font-size:clamp(1.875rem,6vw,2.875rem);
+  line-height:1.12;max-width:18ch;
+}
+.section h2 + p,.story h2 + p,.signup h2 + p,.section h2 + .cards{margin-top:1.5rem}
+
+.problem p{font-size:clamp(1.0625rem,2.4vw,1.1875rem);line-height:1.7}
+
+/* --- three things --- */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:2.5rem}
+.card h3{
+  font-size:1.125rem;font-weight:500;line-height:1.4;letter-spacing:-.005em;
+  margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .625rem;
+}
+.card p{margin-top:.625rem;color:var(--muted);font-size:.9375rem}
+/* the mark's atom: one node trailing one tail */
+.card__node{
+  display:block;position:relative;
+  width:11px;height:11px;border-radius:50%;background:var(--marigold);
+}
+.card__node::after{
+  content:"";position:absolute;left:100%;top:50%;margin-top:-2px;
+  width:26px;height:4px;border-radius:2px;background:var(--thread);
+}
+.pill{
+  font-size:.6875rem;font-weight:500;line-height:1;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:var(--thread);background:var(--thread-12);
+  border:1px solid var(--thread);
+  padding:.35rem .55rem;border-radius:999px;white-space:nowrap;
+}
+
+/* ============================================================
+   The story — the one inversion
+   ============================================================ */
+.story{background:var(--ink);color:var(--paper)}
+.story h2{color:var(--paper);max-width:14ch}
+/* line-height:1 keeps the display italic from inflating its line box and
+   opening a gap above the rest of the paragraph */
+.story em{
+  font-family:var(--font-display);font-style:italic;font-synthesis:none;
+  font-size:1.06em;line-height:1;color:var(--marigold);
+}
+.story p{font-size:clamp(1.0625rem,2.4vw,1.1875rem);line-height:1.7}
+.story p + p{margin-top:1.5rem;color:var(--paper-75);font-size:1rem}
+/* supplied master, pre-cropped to the mark's true bounds. Kept large enough
+   that the nodes and tails read as the mark rather than as fragments. */
+.story__mark{width:186px;height:auto;margin-bottom:2.25rem}
+.story a{color:var(--marigold)}
+
+/* ============================================================
+   Signup
+   ============================================================ */
+.signup h2{max-width:16ch}
+.signup .lede{margin-top:1.25rem}
+.form{margin-top:2rem;display:grid;gap:1rem}
+.field label{display:block;font-size:.875rem;font-weight:500;margin-bottom:.5rem;color:var(--ink)}
+.field input{
+  width:100%;font:inherit;color:var(--ink);
+  padding:.9375rem 1rem;border-radius:12px;
+  /* --muted, not --hairline: control edges need 3:1 */
+  border:1.5px solid var(--muted);
+  background:var(--paper);
+}
+.field input::placeholder{color:var(--muted);opacity:1}
+.field input:focus-visible{border-color:var(--thread);outline-offset:2px}
+.field input:user-invalid{border-color:#9B3D22}
+.form .btn{width:100%}
+.honeypot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.form-note{margin-top:1rem;font-size:.875rem;line-height:1.55}
+.form-note:empty{display:none}
+.form-note[data-state="error"]{color:#9B3D22}
+.form-thanks{
+  margin-top:2rem;font-family:var(--font-display);
+  font-size:clamp(1.375rem,4.5vw,1.75rem);line-height:1.3;
+}
+.signup .fine{margin-top:1rem}
+[hidden]{display:none !important}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer{border-top:1px solid var(--hairline);padding-block:2.5rem 3rem}
+.site-footer ul{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 0;
+  font-size:.875rem;color:var(--muted);
+}
+/* trails the item rather than leading the next, so a wrapped line
+   never opens with a dangling interpunct */
+.site-footer li:not(:last-child)::after{
+  content:"·";margin:0 .75rem;color:var(--muted);opacity:.5;
+}
+.site-footer .mark{font-family:var(--font-mark);font-weight:600;font-size:1rem;color:var(--ink);letter-spacing:-.02em}
+.site-footer a{color:var(--muted)}
+.site-footer a:hover{color:var(--thread)}
+
+/* ============================================================
+   ≥ 40rem
+   ============================================================ */
+@media (min-width:40rem){
+  .hero .cta{flex-direction:row;align-items:center;gap:1.5rem}
+  .form{grid-template-columns:1fr auto;align-items:end;gap:.75rem}
+  .form .btn{width:auto;padding-block:1.0625rem}
+  .thread{width:min(24rem,60%)}
+}
+
+/* ============================================================
+   ≥ 56rem
+   ============================================================ */
+@media (min-width:56rem){
+  .cards{grid-template-columns:repeat(3,1fr);gap:2.75rem}
+  .card p{font-size:.9375rem}
+  .story__mark{width:232px}
+}
+
+/* ============================================================
+   Reduced motion — the one animation on this page respects it.
+   The thread renders already tied instead of tying.
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="assets/appicon-512.png" width="28" height="28" alt="" aria-hidden="true">
+      <span>onvaya</span>
+    </a>
+    <a class="btn btn--nav" href="#signup">Get early access</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── Hero ────────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Property management for small stays</p>
+      <h1>One thread, host to guest.</h1>
+      <p class="lede">Books your co-owners can trust, staff and salaries in one place, and check-in that takes seconds.</p>
+      <div class="cta">
+        <a class="btn btn--primary" href="#signup">Get early access</a>
+        <p class="fine">Being built now, on a real property in Varkala.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule">
+    <div class="thread" aria-hidden="true">
+      <span class="thread__tail"></span><span class="thread__node"></span><span class="thread__gap"><i></i></span><span class="thread__node"></span><span class="thread__tail"></span>
+    </div>
+  </div>
+
+  <!-- ── The problem ─────────────────────────────────────── -->
+  <section class="section problem">
+    <div class="wrap">
+      <div class="measure">
+        <h2>Most small properties run on memory</h2>
+        <p>Who paid the electricity. Who took the advance. What was promised to the guest arriving Friday. It lives in WhatsApp threads and a notebook, and it works until it doesn&rsquo;t. The first thing it costs is trust between owners.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule">
+    <div class="thread" aria-hidden="true">
+      <span class="thread__tail"></span><span class="thread__node"></span><span class="thread__gap"><i></i></span><span class="thread__node"></span><span class="thread__tail"></span>
+    </div>
+  </div>
+
+  <!-- ── What Onvaya does ────────────────────────────────── -->
+  <section class="section section--pad-bottom">
+    <div class="wrap">
+      <h2>What Onvaya does</h2>
+      <ol class="cards">
+        <li class="card">
+          <span class="card__node" aria-hidden="true"></span>
+          <h3>Books both owners can trust</h3>
+          <p>Every rupee in and out is recorded by one owner and approved by another. Once approved, an entry can&rsquo;t be edited or deleted &mdash; only corrected on the record. No more month-end arguments.</p>
+        </li>
+        <li class="card">
+          <span class="card__node" aria-hidden="true"></span>
+          <h3>Staff, salaries, and receipts</h3>
+          <p>Staff records, salary cycles, and expense receipts in one place. Staff submit expenses from their phone. Owners approve.</p>
+        </li>
+        <li class="card">
+          <span class="card__node" aria-hidden="true"></span>
+          <h3>Check in once, welcome everywhere <span class="pill">Coming next</span></h3>
+          <p>Guests keep one Onvaya profile. A returning guest checks in at any Onvaya property in seconds, and shares their details only with the property they&rsquo;re staying at.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── The story (the one inversion) ───────────────────── -->
+  <section class="story on-ink">
+    <div class="rule rule--tight">
+      <div class="thread thread--reverse" aria-hidden="true">
+        <span class="thread__tail"></span><span class="thread__node"></span><span class="thread__gap"><i></i></span><span class="thread__node"></span><span class="thread__tail"></span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="measure">
+        <img class="story__mark" src="assets/web-logo-light-text-320.png" width="408" height="320" decoding="async" alt="The Onvaya mark: two nodes, each trailing a thread, a breath from being tied.">
+        <h2>Why &ldquo;Onvaya&rdquo;</h2>
+        <p>Onvaya comes from the Sanskrit <em>anvaya</em> &mdash; the unbroken thread: connection, lineage, the traceable link between things. In hospitality the thread has two ends, host and guest. Our job is to join them.</p>
+        <p>It started with one small property in Varkala, three co-owners, and a spreadsheet nobody trusted.</p>
+      </div>
+    </div>
+
+    <div class="rule rule--tight">
+      <div class="thread thread--reverse" aria-hidden="true">
+        <span class="thread__tail"></span><span class="thread__node"></span><span class="thread__gap"><i></i></span><span class="thread__node"></span><span class="thread__tail"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Signup ──────────────────────────────────────────── -->
+  <section class="section section--pad-top signup" id="signup">
+    <div class="wrap">
+      <div class="measure">
+        <h2>Be one of the first properties</h2>
+        <p class="lede">Onvaya is being built in the open, on a real property. Leave your email and we&rsquo;ll invite you when it&rsquo;s ready.</p>
+
+        <form class="form" id="signup-form" method="post" action="https://formspree.io/f/mjgnjjvp">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+          </div>
+          <!-- spam trap; real people never fill this -->
+          <div class="honeypot" aria-hidden="true">
+            <label for="_gotcha">Leave this field empty</label>
+            <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn--primary" type="submit">Join early access</button>
+        </form>
+
+        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+        <p class="form-thanks" id="form-thanks" hidden>Thanks &mdash; we&rsquo;ll be in touch.</p>
+        <p class="fine">No spam. One email when it&rsquo;s ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The thread ties here, and only here. -->
+  <div class="rule rule--tight">
+    <div class="thread" id="tie" aria-hidden="true">
+      <span class="thread__tail"></span><span class="thread__node"></span><span class="thread__gap"><i></i></span><span class="thread__node"></span><span class="thread__tail"></span>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><span class="mark">onvaya</span></li>
+      <li><a href="mailto:hello@onvaya.com">hello@onvaya.com</a></li>
+      <li>From the Sanskrit <em>anvaya</em> &mdash; the unbroken thread.</li>
+      <li>&copy; 2026 Onvaya</li>
+    </ul>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Onvaya",
+  "url":"https://onvaya.com/",
+  "logo":"https://onvaya.com/assets/appicon-512.png",
+  "email":"hello@onvaya.com",
+  "description":"Property management for small stays: shared books co-owners can trust, staff and salaries in one place."
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================
+     Email capture endpoint. Must stay in sync with the form's
+     action="" attribute in the markup above -- change both.
+     If this is ever reset to a REPLACE_ME placeholder, the form
+     deliberately will NOT show the "Thanks" message: we don't
+     tell someone we got their email when nothing received it.
+     ========================================================== */
+  var FORM_ENDPOINT = 'https://formspree.io/f/mjgnjjvp';
+
+  var CONFIGURED = FORM_ENDPOINT.indexOf('REPLACE_ME') === -1;
+
+  var form   = document.getElementById('signup-form');
+  var note   = document.getElementById('form-note');
+  var thanks = document.getElementById('form-thanks');
+  var tie    = document.getElementById('tie');
+
+  if (!form) return;
+
+  function say(message, state) {
+    note.textContent = message;
+    if (state) { note.setAttribute('data-state', state); }
+    else { note.removeAttribute('data-state'); }
+  }
+
+  function succeed() {
+    form.hidden = true;
+    thanks.hidden = false;
+    say('');
+    if (tie) { tie.classList.add('is-tied'); }   // the two ends are tied
+    thanks.setAttribute('tabindex', '-1');
+    thanks.focus();
+  }
+
+  form.addEventListener('submit', function (event) {
+    if (!form.checkValidity()) return;   // let the browser report it
+    event.preventDefault();
+
+    if (!CONFIGURED) {
+      say('This form isn’t connected to an endpoint yet, so nothing was sent. Email hello@onvaya.com in the meantime.', 'error');
+      return;
+    }
+
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    say('Sending…');
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        succeed();
+      })
+      .catch(function () {
+        button.disabled = false;
+        say('That didn’t go through. Try again, or email hello@onvaya.com.', 'error');
+      });
+  });
+
+  /* Reduced motion: render the thread already tied rather than tying it. */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (tie && reduced.matches) {
+    tie.querySelector('.thread__gap i').style.transition = 'none';
+  }
+})();
+</script>
+
+</body>
+</html>
