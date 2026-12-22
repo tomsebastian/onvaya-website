@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Onvaya — property management for small stays</title>
-<meta name="description" content="Shared books your co-owners can trust. Record income and expenses, approve every entry, and keep staff and salaries in one place.">
-<link rel="canonical" href="https://onvaya.com/">
+<meta name="description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. Property management for small stays in India.">
+<link rel="canonical" href="https://onvaya.in/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Onvaya">
 <meta property="og:locale" content="en_IN">
-<meta property="og:url" content="https://onvaya.com/">
+<meta property="og:url" content="https://onvaya.in/">
 <meta property="og:title" content="Onvaya — property management for small stays">
-<meta property="og:description" content="Shared books your co-owners can trust. Record income and expenses, approve every entry, and keep staff and salaries in one place.">
-<meta property="og:image" content="https://onvaya.com/assets/og-image-1200x630.png">
+<meta property="og:description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. Property management for small stays in India.">
+<meta property="og:image" content="https://onvaya.in/assets/og-image-1200x630.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,8 +24,8 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Onvaya — property management for small stays">
-<meta name="twitter:description" content="Shared books your co-owners can trust. Record income and expenses, approve every entry, and keep staff and salaries in one place.">
-<meta name="twitter:image" content="https://onvaya.com/assets/og-image-1200x630.png">
+<meta name="twitter:description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. Property management for small stays in India.">
+<meta name="twitter:image" content="https://onvaya.in/assets/og-image-1200x630.png">
 <meta name="twitter:image:alt" content="The Onvaya mark — two marigold nodes trailing threads — above the wordmark onvaya and the line: one thread, host to guest.">
 
 <meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
@@ -135,7 +135,7 @@ a{color:var(--thread)}
    but it is NOT the mark -- onvaya-mark.svg and its reverse are
    only ever used as supplied, unmodified.
 
-   The last one, under the signup form, closes on success.
+   The last one, under the closing call to action, is drawn tied.
    ============================================================ */
 .thread{
   display:flex;align-items:center;justify-content:center;
@@ -186,6 +186,10 @@ a{color:var(--thread)}
 .btn--nav:hover{background:#0A4E46}
 .btn--primary{background:var(--marigold);color:var(--ink);font-size:1rem;padding:1rem 1.75rem}
 .btn--primary:hover{background:#F5B342}
+.nav{display:flex;align-items:center;gap:1rem}
+.nav__link{font-size:.875rem;font-weight:500;color:var(--ink);text-decoration:none;padding:.5rem .25rem}
+.nav__link:hover{color:var(--thread);text-decoration:underline;text-underline-offset:3px}
+.link-arrow{font-weight:500;color:var(--thread);text-underline-offset:3px}
 
 /* ============================================================
    Hero
@@ -267,28 +271,18 @@ a{color:var(--thread)}
    ============================================================ */
 .signup h2{max-width:16ch}
 .signup .lede{margin-top:1.25rem}
-.form{margin-top:2rem;display:grid;gap:1rem}
-.field label{display:block;font-size:.875rem;font-weight:500;margin-bottom:.5rem;color:var(--ink)}
-.field input{
-  width:100%;font:inherit;color:var(--ink);
-  padding:.9375rem 1rem;border-radius:12px;
-  /* --muted, not --hairline: control edges need 3:1 */
-  border:1.5px solid var(--muted);
-  background:var(--paper);
+.signup .cta{margin-top:2rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.signup .fine{margin-top:1.25rem}
+/* --- coming next --- */
+.coming{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1.25rem}
+.coming li{padding-left:1.5rem;position:relative}
+.coming li::before{
+  content:"";position:absolute;left:0;top:.55em;
+  width:9px;height:9px;border-radius:50%;
+  border:2px solid var(--marigold);background:var(--paper);
 }
-.field input::placeholder{color:var(--muted);opacity:1}
-.field input:focus-visible{border-color:var(--thread);outline-offset:2px}
-.field input:user-invalid{border-color:#9B3D22}
-.form .btn{width:100%}
-.honeypot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.form-note{margin-top:1rem;font-size:.875rem;line-height:1.55}
-.form-note:empty{display:none}
-.form-note[data-state="error"]{color:#9B3D22}
-.form-thanks{
-  margin-top:2rem;font-family:var(--font-display);
-  font-size:clamp(1.375rem,4.5vw,1.75rem);line-height:1.3;
-}
-.signup .fine{margin-top:1rem}
+.coming strong{display:block;font-weight:500}
+.coming span{display:block;color:var(--muted);font-size:.9375rem}
 [hidden]{display:none !important}
 
 /* ============================================================
@@ -314,8 +308,9 @@ a{color:var(--thread)}
    ============================================================ */
 @media (min-width:40rem){
   .hero .cta{flex-direction:row;align-items:center;gap:1.5rem}
-  .form{grid-template-columns:1fr auto;align-items:end;gap:.75rem}
-  .form .btn{width:auto;padding-block:1.0625rem}
+  .signup .cta{flex-direction:row;align-items:center;gap:1.5rem}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .coming{grid-template-columns:repeat(2,1fr);gap:1.5rem 2.5rem}
   .thread{width:min(24rem,60%)}
 }
 
@@ -352,7 +347,10 @@ a{color:var(--thread)}
       <img src="assets/appicon-512.png" width="28" height="28" alt="" aria-hidden="true">
       <span>onvaya</span>
     </a>
-    <a class="btn btn--nav" href="#signup">Get early access</a>
+    <nav class="nav" aria-label="Account">
+      <a class="nav__link" href="https://app.onvaya.in/sign-in">Sign in</a>
+      <a class="btn btn--nav" href="https://app.onvaya.in/sign-up">Sign up</a>
+    </nav>
   </div>
 </header>
 
@@ -363,14 +361,13 @@ a{color:var(--thread)}
     <div class="wrap">
       <p class="eyebrow">Property management for small stays</p>
       <h1>One thread, host to guest.</h1>
-      <p class="lede">Books your co-owners can trust, staff and salaries in one place, and check-in that takes seconds.</p>
+      <p class="lede">Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see.</p>
       <div class="cta">
-        <a class="btn btn--primary" href="#signup">Get early access</a>
-        <p class="fine">Being built now, on a real property in Varkala.</p>
+        <a class="btn btn--primary" href="https://app.onvaya.in/sign-up">Create your account</a>
+        <p class="fine">Free while in early access. Already have an account? <a href="https://app.onvaya.in/sign-in">Sign in</a>.</p>
       </div>
     </div>
   </section>
-
   <div class="rule">
     <div class="thread" aria-hidden="true">
       <span class="thread__tail"></span><span class="thread__node"></span><span class="thread__gap"><i></i></span><span class="thread__node"></span><span class="thread__tail"></span>
@@ -394,26 +391,57 @@ a{color:var(--thread)}
   </div>
 
   <!-- ── What Onvaya does ────────────────────────────────── -->
-  <section class="section section--pad-bottom">
+  <section class="section section--pad-bottom" id="features">
     <div class="wrap">
-      <h2>What Onvaya does</h2>
+      <h2>What Onvaya does today</h2>
       <ol class="cards">
         <li class="card">
           <span class="card__node" aria-hidden="true"></span>
-          <h3>Books both owners can trust</h3>
-          <p>Every rupee in and out is recorded by one owner and approved by another. Once approved, an entry can&rsquo;t be edited or deleted &mdash; only corrected on the record. No more month-end arguments.</p>
+          <h3>Every room and bed on one calendar</h3>
+          <p>Rooms, dorm beds and the whole house on one chart, with each booking&rsquo;s status and where it came from: Airbnb, Booking.com, a phone call or walk-in. Two bookings can&rsquo;t take the same bed on the same night.</p>
         </li>
         <li class="card">
           <span class="card__node" aria-hidden="true"></span>
-          <h3>Staff, salaries, and receipts</h3>
-          <p>Staff records, salary cycles, and expense receipts in one place. Staff submit expenses from their phone. Owners approve.</p>
+          <h3>See what&rsquo;s free, and what&rsquo;s today</h3>
+          <p>Pick dates and see every free room and bed across your properties. The Today screen shows who&rsquo;s arriving, who&rsquo;s leaving, who&rsquo;s staying, and which rooms need cleaning.</p>
         </li>
         <li class="card">
           <span class="card__node" aria-hidden="true"></span>
-          <h3>Check in once, welcome everywhere <span class="pill">Coming next</span></h3>
-          <p>Guests keep one Onvaya profile. A returning guest checks in at any Onvaya property in seconds, and shares their details only with the property they&rsquo;re staying at.</p>
+          <h3>Guests check themselves in</h3>
+          <p>Send a link, or put a QR code at reception. Guests fill in their details and upload one ID on their own phone. Onvaya keeps only the last four digits of an ID number, and deletes ID photos after the period you set.</p>
+        </li>
+        <li class="card">
+          <span class="card__node" aria-hidden="true"></span>
+          <h3>Every rupee in one place</h3>
+          <p>Income and expenses with receipt photos, payments recorded against each booking, and balances for cash, bank and UPI. Monthly bills come back as drafts to confirm.</p>
+        </li>
+        <li class="card">
+          <span class="card__node" aria-hidden="true"></span>
+          <h3>Reports you can act on</h3>
+          <p>Occupancy, average rate, revenue by source, profit and loss by month, and who still owes you. Everything exports to a spreadsheet for your accountant.</p>
+        </li>
+        <li class="card">
+          <span class="card__node" aria-hidden="true"></span>
+          <h3>Your team, with the right access</h3>
+          <p>Invite co-owners, managers, front desk and your accountant. Each sees only what their role allows, for the properties you choose, and every change is kept on the record.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ── Coming next ─────────────────────────────────────── -->
+  <section class="section section--pad-bottom" id="coming">
+    <div class="wrap">
+      <h2>Coming next</h2>
+      <p class="lede measure">Being built now, in roughly this order. No dates until they&rsquo;re ready.</p>
+      <ul class="coming">
+        <li><strong>Calendar sync with Airbnb, Booking.com and others</strong><span>Bookings from every channel on the calendar without typing them in. Calendar links first, then a full channel connection.</span></li>
+        <li><strong>Prices by date, listing and bed</strong><span>Different rates for weekends, seasons, each listing and each dorm bed.</span></li>
+        <li><strong>Second-owner approval</strong><span>An entry recorded by one owner and approved by another, so the books are agreed, not argued.</span></li>
+        <li><strong>Check in once, welcome everywhere</strong><span>Guests keep one Onvaya profile and share their details only with the property they&rsquo;re staying at.</span></li>
+        <li><strong>Apps for Android and iPhone</strong><span>The same Onvaya, installed. Until then, it works in any phone browser.</span></li>
+        <li><strong>GST invoices and online payments</strong><span>Proper invoices for guests, and payment links for advances.</span></li>
+      </ul>
     </div>
   </section>
 
@@ -441,47 +469,34 @@ a{color:var(--thread)}
     </div>
   </section>
 
-  <!-- ── Signup ──────────────────────────────────────────── -->
+  <!-- ── Get started ─────────────────────────────────────── -->
   <section class="section section--pad-top signup" id="signup">
     <div class="wrap">
       <div class="measure">
-        <h2>Be one of the first properties</h2>
-        <p class="lede">Onvaya is being built in the open, on a real property. Leave your email and we&rsquo;ll invite you when it&rsquo;s ready.</p>
-
-        <form class="form" id="signup-form" method="post" action="https://formspree.io/f/mjgnjjvp">
-          <div class="field">
-            <label for="email">Email address</label>
-            <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
-          </div>
-          <!-- spam trap; real people never fill this -->
-          <div class="honeypot" aria-hidden="true">
-            <label for="_gotcha">Leave this field empty</label>
-            <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <button class="btn btn--primary" type="submit">Join early access</button>
-        </form>
-
-        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
-        <p class="form-thanks" id="form-thanks" hidden>Thanks &mdash; we&rsquo;ll be in touch.</p>
-        <p class="fine">No spam. One email when it&rsquo;s ready.</p>
+        <h2>Bring your property onto one thread</h2>
+        <p class="lede">Create an account, add your property and its rooms, and invite the people you run it with.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="https://app.onvaya.in/sign-up">Create your account</a>
+          <a class="link-arrow" href="https://app.onvaya.in/sign-in">Sign in</a>
+        </div>
+        <p class="fine">Free while in early access. Questions? <a href="mailto:hello@onvaya.in">hello@onvaya.in</a></p>
       </div>
     </div>
   </section>
-
-  <!-- The thread ties here, and only here. -->
+  <!-- The thread is tied here, and only here. -->
   <div class="rule rule--tight">
-    <div class="thread" id="tie" aria-hidden="true">
+    <div class="thread is-tied" aria-hidden="true">
       <span class="thread__tail"></span><span class="thread__node"></span><span class="thread__gap"><i></i></span><span class="thread__node"></span><span class="thread__tail"></span>
     </div>
   </div>
-
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <ul>
       <li><span class="mark">onvaya</span></li>
-      <li><a href="mailto:hello@onvaya.com">hello@onvaya.com</a></li>
+      <li><a href="mailto:hello@onvaya.in">hello@onvaya.in</a></li>
+      <li><a href="https://app.onvaya.in/sign-in">Sign in</a></li>
       <li>From the Sanskrit <em>anvaya</em> &mdash; the unbroken thread.</li>
       <li>&copy; 2026 Onvaya</li>
     </ul>
@@ -493,85 +508,13 @@ a{color:var(--thread)}
   "@context":"https://schema.org",
   "@type":"Organization",
   "name":"Onvaya",
-  "url":"https://onvaya.com/",
-  "logo":"https://onvaya.com/assets/appicon-512.png",
-  "email":"hello@onvaya.com",
-  "description":"Property management for small stays: shared books co-owners can trust, staff and salaries in one place."
+  "url":"https://onvaya.in/",
+  "logo":"https://onvaya.in/assets/appicon-512.png",
+  "email":"hello@onvaya.in",
+  "description":"Property management for small stays: bookings on one calendar, guest self check-in, and money in one place."
 }
 </script>
 
-<script>
-(function () {
-  'use strict';
-
-  /* ==========================================================
-     Email capture endpoint. Must stay in sync with the form's
-     action="" attribute in the markup above -- change both.
-     If this is ever reset to a REPLACE_ME placeholder, the form
-     deliberately will NOT show the "Thanks" message: we don't
-     tell someone we got their email when nothing received it.
-     ========================================================== */
-  var FORM_ENDPOINT = 'https://formspree.io/f/mjgnjjvp';
-
-  var CONFIGURED = FORM_ENDPOINT.indexOf('REPLACE_ME') === -1;
-
-  var form   = document.getElementById('signup-form');
-  var note   = document.getElementById('form-note');
-  var thanks = document.getElementById('form-thanks');
-  var tie    = document.getElementById('tie');
-
-  if (!form) return;
-
-  function say(message, state) {
-    note.textContent = message;
-    if (state) { note.setAttribute('data-state', state); }
-    else { note.removeAttribute('data-state'); }
-  }
-
-  function succeed() {
-    form.hidden = true;
-    thanks.hidden = false;
-    say('');
-    if (tie) { tie.classList.add('is-tied'); }   // the two ends are tied
-    thanks.setAttribute('tabindex', '-1');
-    thanks.focus();
-  }
-
-  form.addEventListener('submit', function (event) {
-    if (!form.checkValidity()) return;   // let the browser report it
-    event.preventDefault();
-
-    if (!CONFIGURED) {
-      say('This form isn’t connected to an endpoint yet, so nothing was sent. Email hello@onvaya.com in the meantime.', 'error');
-      return;
-    }
-
-    var button = form.querySelector('button[type="submit"]');
-    button.disabled = true;
-    say('Sending…');
-
-    fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    })
-      .then(function (response) {
-        if (!response.ok) throw new Error(response.status);
-        succeed();
-      })
-      .catch(function () {
-        button.disabled = false;
-        say('That didn’t go through. Try again, or email hello@onvaya.com.', 'error');
-      });
-  });
-
-  /* Reduced motion: render the thread already tied rather than tying it. */
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (tie && reduced.matches) {
-    tie.querySelector('.thread__gap i').style.transition = 'none';
-  }
-})();
-</script>
 
 </body>
 </html>
