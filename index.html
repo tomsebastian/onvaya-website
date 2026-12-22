@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Onvaya — property management for small stays</title>
-<meta name="description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. Property management for small stays in India.">
+<title>Onvaya — every booking, guest and rupee in one place</title>
+<meta name="description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. For homestays, villas, guesthouses and hostels in India.">
 <link rel="canonical" href="https://onvaya.in/">
 
 <!-- Open Graph -->
@@ -13,8 +13,8 @@
 <meta property="og:site_name" content="Onvaya">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://onvaya.in/">
-<meta property="og:title" content="Onvaya — property management for small stays">
-<meta property="og:description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. Property management for small stays in India.">
+<meta property="og:title" content="Onvaya — every booking, guest and rupee in one place">
+<meta property="og:description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. For homestays, villas, guesthouses and hostels in India.">
 <meta property="og:image" content="https://onvaya.in/assets/og-image-1200x630.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -23,8 +23,8 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Onvaya — property management for small stays">
-<meta name="twitter:description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. Property management for small stays in India.">
+<meta name="twitter:title" content="Onvaya — every booking, guest and rupee in one place">
+<meta name="twitter:description" content="Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see. For homestays, villas, guesthouses and hostels in India.">
 <meta name="twitter:image" content="https://onvaya.in/assets/og-image-1200x630.png">
 <meta name="twitter:image:alt" content="The Onvaya mark — two marigold nodes trailing threads — above the wordmark onvaya and the line: one thread, host to guest.">
 
@@ -190,6 +190,11 @@ a{color:var(--thread)}
 .nav__link{font-size:.875rem;font-weight:500;color:var(--ink);text-decoration:none;padding:.5rem .25rem}
 .nav__link:hover{color:var(--thread);text-decoration:underline;text-underline-offset:3px}
 .link-arrow{font-weight:500;color:var(--thread);text-underline-offset:3px}
+.subnav .wrap{display:flex;gap:1.25rem;overflow-x:auto;scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:0 0 auto;font-size:.875rem;font-weight:500;color:var(--muted);text-decoration:none;padding:.4rem 0 .6rem}
+.subnav a:hover{color:var(--ink)}
+.btn{white-space:nowrap}
 
 /* ============================================================
    Hero
@@ -199,7 +204,7 @@ a{color:var(--thread)}
   font-family:var(--font-display);
   font-size:clamp(2.75rem,10.5vw,5rem);
   line-height:1.02;letter-spacing:-.025em;
-  max-width:11ch;
+  max-width:14ch;
 }
 .hero .lede{margin-top:1.5rem;font-size:clamp(1.0625rem,2.6vw,1.25rem);max-width:32ch}
 .hero .cta{margin-top:2.25rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
@@ -265,6 +270,11 @@ a{color:var(--thread)}
    that the nodes and tails read as the mark rather than as fragments. */
 .story__mark{width:186px;height:auto;margin-bottom:2.25rem}
 .story a{color:var(--marigold)}
+.story__tagline{
+  font-family:var(--font-display);font-style:italic;font-synthesis:none;
+  font-size:clamp(1.5rem,4.5vw,2rem) !important;line-height:1.2 !important;
+  color:var(--marigold);margin-bottom:1.75rem;
+}
 
 /* ============================================================
    Signup
@@ -343,15 +353,16 @@ a{color:var(--thread)}
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top">
+    <a class="brand" href="/">
       <img src="assets/appicon-512.png" width="28" height="28" alt="" aria-hidden="true">
       <span>onvaya</span>
     </a>
     <nav class="nav" aria-label="Account">
       <a class="nav__link" href="https://app.onvaya.in/sign-in">Sign in</a>
-      <a class="btn btn--nav" href="https://app.onvaya.in/sign-up">Sign up</a>
+      <a class="btn btn--nav" href="mailto:hello@onvaya.in?subject=Invite%20request&body=Property%20name%3A%0ACity%20or%20town%3A%0ARooms%20and%20dorm%20beds%3A%0AHow%20you%20take%20bookings%20today%3A%0A">Request invite</a>
     </nav>
   </div>
+  <nav class="subnav" aria-label="Site"><div class="wrap"><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/help">Help</a><a href="/security">Security</a></div></nav>
 </header>
 
 <main id="main">
@@ -359,12 +370,12 @@ a{color:var(--thread)}
   <!-- ── Hero ────────────────────────────────────────────── -->
   <section class="hero" id="top">
     <div class="wrap">
-      <p class="eyebrow">Property management for small stays</p>
-      <h1>One thread, host to guest.</h1>
+      <p class="eyebrow">For homestays, villas, guesthouses and hostels</p>
+      <h1>Every booking, guest and rupee in one place.</h1>
       <p class="lede">Every room and bed on one calendar, guests who check themselves in, and money your co-owners can see.</p>
       <div class="cta">
-        <a class="btn btn--primary" href="https://app.onvaya.in/sign-up">Create your account</a>
-        <p class="fine">Free while in early access. Already have an account? <a href="https://app.onvaya.in/sign-in">Sign in</a>.</p>
+        <a class="btn btn--primary" href="mailto:hello@onvaya.in?subject=Invite%20request&body=Property%20name%3A%0ACity%20or%20town%3A%0ARooms%20and%20dorm%20beds%3A%0AHow%20you%20take%20bookings%20today%3A%0A">Request an invite</a>
+        <p class="fine">Invite only during early access, and free while it lasts. <a href="/pricing">Pricing</a>. Already invited? <a href="https://app.onvaya.in/sign-in">Sign in</a>.</p>
       </div>
     </div>
   </section>
@@ -426,6 +437,7 @@ a{color:var(--thread)}
           <p>Invite co-owners, managers, front desk and your accountant. Each sees only what their role allows, for the properties you choose, and every change is kept on the record.</p>
         </li>
       </ol>
+      <p style="margin-top:2.5rem"><a class="link-arrow" href="/features">See everything Onvaya does</a></p>
     </div>
   </section>
 
@@ -456,6 +468,7 @@ a{color:var(--thread)}
     <div class="wrap">
       <div class="measure">
         <img class="story__mark" src="assets/web-logo-light-text-320.png" width="408" height="320" decoding="async" alt="The Onvaya mark: two nodes, each trailing a thread, a breath from being tied.">
+        <p class="story__tagline">One thread, host to guest.</p>
         <h2>Why &ldquo;Onvaya&rdquo;</h2>
         <p>Onvaya comes from the Sanskrit <em>anvaya</em> &mdash; the unbroken thread: connection, lineage, the traceable link between things. In hospitality the thread has two ends, host and guest. Our job is to join them.</p>
         <p>It started with one small property in Varkala, three co-owners, and a spreadsheet nobody trusted.</p>
@@ -474,10 +487,10 @@ a{color:var(--thread)}
     <div class="wrap">
       <div class="measure">
         <h2>Bring your property onto one thread</h2>
-        <p class="lede">Create an account, add your property and its rooms, and invite the people you run it with.</p>
+        <p class="lede">Tell us about your property and we&rsquo;ll send your invitation. Then add your rooms and invite the people you run it with.</p>
         <div class="cta">
-          <a class="btn btn--primary" href="https://app.onvaya.in/sign-up">Create your account</a>
-          <a class="link-arrow" href="https://app.onvaya.in/sign-in">Sign in</a>
+          <a class="btn btn--primary" href="mailto:hello@onvaya.in?subject=Invite%20request&body=Property%20name%3A%0ACity%20or%20town%3A%0ARooms%20and%20dorm%20beds%3A%0AHow%20you%20take%20bookings%20today%3A%0A">Request an invite</a>
+          <a class="link-arrow" href="/help">Read the setup guide</a>
         </div>
         <p class="fine">Free while in early access. Questions? <a href="mailto:hello@onvaya.in">hello@onvaya.in</a></p>
       </div>
@@ -496,8 +509,13 @@ a{color:var(--thread)}
     <ul>
       <li><span class="mark">onvaya</span></li>
       <li><a href="mailto:hello@onvaya.in">hello@onvaya.in</a></li>
-      <li><a href="https://app.onvaya.in/sign-in">Sign in</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/help">Help</a></li>
+      <li><a href="/security">Security</a></li>
       <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/terms">Terms</a></li>
+      <li><a href="https://app.onvaya.in/sign-in">Sign in</a></li>
       <li>From the Sanskrit <em>anvaya</em> &mdash; the unbroken thread.</li>
       <li>&copy; 2026 Onvaya</li>
     </ul>
@@ -512,7 +530,7 @@ a{color:var(--thread)}
   "url":"https://onvaya.in/",
   "logo":"https://onvaya.in/assets/appicon-512.png",
   "email":"hello@onvaya.in",
-  "description":"Property management for small stays: bookings on one calendar, guest self check-in, and money in one place."
+  "description":"Every booking, guest and rupee in one place, for homestays, villas, guesthouses and hostels in India."
 }
 </script>
 

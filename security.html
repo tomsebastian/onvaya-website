@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and data · Onvaya</title>
+<meta name="description" content="How Onvaya protects guest IDs and property data: last four digits only, private ID storage with expiring links, role-based access, a full change record, and data stored in Singapore.">
+<link rel="canonical" href="https://onvaya.in/security">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onvaya">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://onvaya.in/security">
+<meta property="og:title" content="Security and data · Onvaya">
+<meta property="og:description" content="How Onvaya protects guest IDs and property data: last four digits only, private ID storage with expiring links, role-based access, a full change record, and data stored in Singapore.">
+<meta property="og:image" content="https://onvaya.in/assets/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Onvaya mark — two marigold nodes trailing threads — above the wordmark onvaya and the line: one thread, host to guest.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security and data · Onvaya">
+<meta name="twitter:description" content="How Onvaya protects guest IDs and property data: last four digits only, private ID storage with expiring links, role-based access, a full change record, and data stored in Singapore.">
+<meta name="twitter:image" content="https://onvaya.in/assets/og-image-1200x630.png">
+<meta name="theme-color" content="#FBFAF6">
+<link rel="icon" href="/assets/onvaya-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&text=onvaya&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <img src="/assets/appicon-512.png" width="28" height="28" alt="" aria-hidden="true">
+      <span>onvaya</span>
+    </a>
+    <nav class="nav" aria-label="Account">
+      <a class="nav__link" href="https://app.onvaya.in/sign-in">Sign in</a>
+      <a class="btn btn--nav" href="mailto:hello@onvaya.in?subject=Invite%20request&body=Property%20name%3A%0ACity%20or%20town%3A%0ARooms%20and%20dorm%20beds%3A%0AHow%20you%20take%20bookings%20today%3A%0A">Request invite</a>
+    </nav>
+  </div>
+  <nav class="subnav" aria-label="Site"><div class="wrap"><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/help">Help</a><a href="/security" aria-current="page">Security</a></div></nav>
+</header>
+
+<main id="main">
+
+<div class="wrap narrow">
+  <p class="eyebrow">Security and data</p>
+  <h1>How Onvaya looks after your data, and your guests&rsquo;</h1>
+  <p class="lede">A property holds people&rsquo;s names, phone numbers and ID documents, and its owners&rsquo; money. Here is plainly what Onvaya does to protect them. The legal detail is in the <a href="/privacy">privacy policy</a>.</p>
+
+  <h2>Guest IDs</h2>
+  <ul>
+    <li><strong>Only the last four digits</strong> of any ID number are stored. For Aadhaar, guests upload a masked Aadhaar, and Onvaya never accepts or stores a full 12-digit Aadhaar number anywhere.</li>
+    <li><strong>ID photos live in a private storage area of their own</strong>, separate from receipts. They open only through links that expire after five minutes.</li>
+    <li><strong>Every view of an ID photo is recorded</strong>: who opened it and when.</li>
+    <li><strong>ID photos are deleted automatically</strong> after the property&rsquo;s retention period, 30 days after check-out unless the property changes it. What stays is the record that an ID was checked: its type, the last four digits, who verified it and when.</li>
+    <li>Guests agree to a versioned privacy notice before sending anything, and that consent is recorded.</li>
+  </ul>
+
+  <h2>Check-in links</h2>
+  <ul>
+    <li>Each link is long and random. Onvaya stores only a fingerprint (hash) of it, never the link itself.</li>
+    <li>Links can expire or be revoked, and repeated attempts are slowed down. Public check-in pages have a bot check.</li>
+    <li>A check-in page shows only the property&rsquo;s name, the dates and the guest&rsquo;s first name. Nothing else about the booking.</li>
+  </ul>
+
+  <h2>Your team&rsquo;s access</h2>
+  <ul>
+    <li>Six roles, from owner to viewer, each seeing only what it needs. Full guest phone numbers, emails and ID photos are limited to the roles that handle check-in.</li>
+    <li>Access can be limited to some properties.</li>
+    <li>Every change to bookings, rooms, blocks, team members and money is recorded in the same step as the change itself: who did it, what changed, and when.</li>
+    <li>One organisation&rsquo;s data is always kept apart from every other organisation&rsquo;s, and this is tested for every part of the app.</li>
+  </ul>
+
+  <h2>Accounts and sign-in</h2>
+  <ul>
+    <li>Passwords are stored only as one-way hashes, and sign-in attempts are rate-limited.</li>
+    <li>You can sign in with Google instead of a password. Onvaya never sees your Google password.</li>
+    <li>Only the cookies needed to keep you signed in are used. No advertising or tracking.</li>
+  </ul>
+
+  <h2>Where data lives</h2>
+  <ul>
+    <li>The app, the database, ID photos and receipts are stored in <strong>Singapore</strong>, on Google Cloud and Neon.</li>
+    <li>Every connection uses HTTPS.</li>
+    <li>The database is backed up every night, and backups are kept for 30 days.</li>
+    <li>Logs and error reports remove passwords, tokens, and full phone numbers and email addresses before they are stored.</li>
+    <li>The service providers Onvaya uses, and what each one does, are listed in the <a href="/privacy">privacy policy</a>.</li>
+  </ul>
+
+  <h2>Your data stays yours</h2>
+  <ul>
+    <li>Owners can download all their bookings, guests, units and ledger as spreadsheet files at any time.</li>
+    <li>An owner or admin can delete a guest&rsquo;s ID photos and personal details early.</li>
+    <li>Onvaya never sells data and shows no ads.</li>
+  </ul>
+
+  <h2>Found a problem?</h2>
+  <p>If you think you&rsquo;ve found a security issue, please write to <a href="mailto:hello@onvaya.in?subject=Security">hello@onvaya.in</a> with &ldquo;Security&rdquo; in the subject. Tell us what you found and how to see it, and give us a chance to fix it before telling anyone else. We&rsquo;ll reply quickly and keep you informed.</p>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><span class="mark">onvaya</span></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/help">Help</a></li>
+      <li><a href="/security">Security</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/terms">Terms</a></li>
+      <li><a href="mailto:hello@onvaya.in">hello@onvaya.in</a></li>
+      <li><a href="https://app.onvaya.in/sign-in">Sign in</a></li>
+      <li>&copy; 2026 Onvaya</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
