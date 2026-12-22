@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request an invite · Onvaya</title>
+<meta name="description" content="Onvaya is invite only during early access. Write to hello@onvaya.in about your homestay, villa or hostel and we will send you an invitation.">
+<link rel="canonical" href="https://onvaya.in/invite">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onvaya">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://onvaya.in/invite">
+<meta property="og:title" content="Request an invite · Onvaya">
+<meta property="og:description" content="Onvaya is invite only during early access. Write to hello@onvaya.in about your homestay, villa or hostel and we will send you an invitation.">
+<meta property="og:image" content="https://onvaya.in/assets/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Onvaya mark — two marigold nodes trailing threads — above the wordmark onvaya and the line: one thread, host to guest.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Request an invite · Onvaya">
+<meta name="twitter:description" content="Onvaya is invite only during early access. Write to hello@onvaya.in about your homestay, villa or hostel and we will send you an invitation.">
+<meta name="twitter:image" content="https://onvaya.in/assets/og-image-1200x630.png">
+<meta name="theme-color" content="#FBFAF6">
+<link rel="icon" href="/assets/onvaya-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&text=onvaya&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <img src="/assets/appicon-512.png" width="28" height="28" alt="" aria-hidden="true">
+      <span>onvaya</span>
+    </a>
+    <nav class="nav" aria-label="Account">
+      <a class="nav__link" href="https://app.onvaya.in/sign-in">Sign in</a>
+      <a class="btn btn--nav" href="/invite">Request invite</a>
+    </nav>
+  </div>
+  <nav class="subnav" aria-label="Site"><div class="wrap"><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/help">Help</a><a href="/security">Security</a></div></nav>
+</header>
+
+<main id="main">
+
+<div class="wrap narrow">
+  <p class="eyebrow">Early access</p>
+  <h1>Request an invite</h1>
+  <p class="lede">Onvaya is invite only for now, and free while in early access. Send us a few lines about your property and we&rsquo;ll reply with a link to create your account.</p>
+
+  <ol class="steps" style="margin-top:2.5rem">
+    <li>
+      <h3>Write to us at</h3>
+      <p class="copy-row">
+        <a class="invite-email" href="mailto:hello@onvaya.in?subject=Invite%20request&body=Property%20name%3A%0ACity%20or%20town%3A%0ARooms%20and%20dorm%20beds%3A%0AHow%20you%20take%20bookings%20today%3A%0A">hello@onvaya.in</a>
+        <button type="button" class="btn btn--outline btn--small" data-copy="hello@onvaya.in">Copy address</button>
+      </p>
+    </li>
+    <li>
+      <h3>Tell us about your property</h3>
+      <label class="fine" for="invite-template">Copy this into your message and fill it in:</label>
+      <textarea id="invite-template" class="template" rows="4" readonly>Property name:&#10;City or town:&#10;Rooms and dorm beds:&#10;How you take bookings today:&#10;</textarea>
+      <p><button type="button" class="btn btn--outline btn--small" data-copy-from="invite-template">Copy these lines</button></p>
+    </li>
+    <li>
+      <h3>Or start the email for us</h3>
+      <div class="cta" style="margin-top:.5rem">
+        <a class="btn btn--primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@onvaya.in&su=Invite%20request&body=Property%20name%3A%0ACity%20or%20town%3A%0ARooms%20and%20dorm%20beds%3A%0AHow%20you%20take%20bookings%20today%3A%0A" target="_blank" rel="noopener">Write in Gmail</a>
+        <a class="btn btn--outline" href="mailto:hello@onvaya.in?subject=Invite%20request&body=Property%20name%3A%0ACity%20or%20town%3A%0ARooms%20and%20dorm%20beds%3A%0AHow%20you%20take%20bookings%20today%3A%0A">Open your email app</a>
+      </div>
+      <p class="fine" style="margin-top:1rem">If a button doesn&rsquo;t open anything, your device has no email app set up. Copy the address above instead and write from any email account.</p>
+    </li>
+  </ol>
+
+  <p class="status fine" role="status" aria-live="polite"></p>
+
+  <div class="note">
+    <p>Already invited? <a href="https://app.onvaya.in/sign-in">Sign in</a>, or follow the link in your invitation email. See <a href="/pricing">pricing</a> and the <a href="/help">setup guide</a>.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var status = document.querySelector('.status');
+  function done(msg) { status.textContent = msg; setTimeout(function () { status.textContent = ''; }, 4000); }
+  function copy(text, msg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(msg); }, function () { done('Could not copy. Select the text and copy it yourself.'); });
+    } else {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(msg); } catch (e) { done('Could not copy. Select the text and copy it yourself.'); }
+      document.body.removeChild(t);
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () { copy(b.getAttribute('data-copy'), 'Email address copied.'); });
+  });
+  document.querySelectorAll('[data-copy-from]').forEach(function (b) {
+    b.addEventListener('click', function () { copy(document.getElementById(b.getAttribute('data-copy-from')).value, 'Lines copied. Paste them into your email.'); });
+  });
+})();
+</script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><span class="mark">onvaya</span></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/help">Help</a></li>
+      <li><a href="/security">Security</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/terms">Terms</a></li>
+      <li><a href="mailto:hello@onvaya.in">hello@onvaya.in</a></li>
+      <li><a href="https://app.onvaya.in/sign-in">Sign in</a></li>
+      <li>&copy; 2026 Onvaya</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
