@@ -53,6 +53,11 @@ a{color:var(--thread);text-underline-offset:3px}
 .btn--primary:hover{background:#F5B342}
 .btn--outline{background:transparent;color:var(--thread);border:1px solid var(--thread);font-size:1rem;padding:.95rem 1.6rem}
 .btn--outline:hover{background:var(--thread-12)}
+.btn--small{font-size:.875rem;padding:.6rem 1rem}
+.copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
+.invite-email{font-size:1.25rem;font-weight:500;word-break:break-all}
+.template{display:block;width:100%;margin:.5rem 0 .75rem;padding:.75rem 1rem;font:inherit;font-size:.9375rem;line-height:1.6;color:var(--ink);background:#fff;border:1px solid var(--hairline);border-radius:12px;resize:vertical}
+.status{min-height:1.5em;font-weight:500;color:var(--thread)}
 
 /* --- page type --- */
 main{padding-block:clamp(2.5rem,8vw,4.5rem) clamp(3rem,9vw,5rem)}
